@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BFHL API Tester</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        input {
+            width: 400px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        pre {
+            margin-top: 20px;
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            max-width: 700px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h2>BFHL API Tester</h2>
+
+<input id="input" placeholder="Example: A->B, B->C, A->D" />
+<button onclick="send()">Submit</button>
+
+<pre id="output">Output will appear here...</pre>
+
+<script>
+async function send() {
+    try {
+        const raw = document.getElementById("input").value;
+
+        if (!raw) {
+            alert("Enter some data!");
+            return;
+        }
+
+        const arr = raw.split(",").map(x => x.trim());
+
+        const res = await fetch("http://localhost:3000/bfhl", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ data: arr })
+        });
+
+        const data = await res.json();
+
+        document.getElementById("output").innerText =
+            JSON.stringify(data, null, 2);
+
+    } catch (err) {
+        document.getElementById("output").innerText =
+            "Error: " + err.message;
+    }
+}
+</script>
+
+</body>
+</html>
